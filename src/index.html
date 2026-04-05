@@ -20,6 +20,9 @@
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#employees" class="nav__link">Employees</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#contact" class="nav__link">Contact</a>
                     </li>
                 </ul>
@@ -64,6 +67,62 @@
                         <p class="feature-card__description">
                             Optimized builds with code splitting and hot reload development.
                         </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="employees-section" id="employees">
+            <div class="container">
+                <h2 class="section__title">Employee Performance</h2>
+
+                <form class="employee-form" id="employee-form">
+                    <div class="employee-form__fields">
+                        <div class="form-group">
+                            <label for="emp-name" class="form-label">Employee Name</label>
+                            <input type="text" id="emp-name" name="emp-name" class="form-input" placeholder="Enter employee name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-score" class="form-label">Performance Score (0–100)</label>
+                            <input type="number" id="emp-score" name="emp-score" class="form-input" placeholder="0–100" min="0" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-date" class="form-label">Date</label>
+                            <input type="date" id="emp-date" name="emp-date" class="form-input" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Add Employee</button>
+                </form>
+
+                <div class="employee-table-wrapper">
+                    <table class="employee-table" id="employee-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Latest Score</th>
+                                <th>Date</th>
+                                <th>Entries</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employee-tbody">
+                            <tr class="employee-table__empty" id="employee-empty-row">
+                                <td colspan="5">No employees added yet. Use the form above to add one.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="history-panel" id="history-panel" hidden>
+                    <div class="history-panel__header">
+                        <h3 class="history-panel__title" id="history-panel-title">Score History</h3>
+                        <button class="history-panel__close" id="history-panel-close" aria-label="Close history panel">&times;</button>
+                    </div>
+                    <div class="history-panel__body">
+                        <div class="chart-container">
+                            <svg id="history-chart" class="history-chart" aria-label="Performance score history chart" role="img"></svg>
+                        </div>
+                        <div class="history-legend" id="history-legend"></div>
                     </div>
                 </div>
             </div>
