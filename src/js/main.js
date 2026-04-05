@@ -13,14 +13,14 @@ import { formHandler } from './utils/formHandler.js';
 document.addEventListener('DOMContentLoaded', () => {
   console.log('testPelions2 application starting...');
 
-  // Initialize the main application
+  // Initialize the main application (which also initialises EmployeeDashboard)
   const app = new App();
   app.init();
 
   // Initialize smooth scrolling for navigation links
   smoothScroll.init();
 
-  // Initialize form handling
+  // Initialize general form handling (contact form etc.)
   formHandler.init();
 
   console.log('testPelions2 application initialized successfully!');

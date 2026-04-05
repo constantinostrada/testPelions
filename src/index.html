@@ -17,6 +17,9 @@
                         <a href="#home" class="nav__link">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#performance" class="nav__link">Dashboard</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -36,6 +39,117 @@
                         A production-ready HTML, CSS, and JavaScript application with modern development tooling.
                     </p>
                     <button class="btn btn--primary" id="cta-button">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard" id="performance">
+            <div class="container">
+                <h2 class="section__title">Employee Performance Dashboard</h2>
+
+                <div class="dashboard__grid">
+                    <!-- Add Employee Form -->
+                    <div class="dashboard__panel">
+                        <div class="dashboard__panel-header">
+                            <h3 class="dashboard__panel-title">Add Employee</h3>
+                            <p class="dashboard__panel-subtitle">Performance score must be between 0 and 100.</p>
+                        </div>
+
+                        <form class="dashboard-form" id="employee-form" novalidate>
+                            <div class="form-group">
+                                <label for="employee-name" class="form-label">Name</label>
+                                <input
+                                    type="text"
+                                    id="employee-name"
+                                    name="name"
+                                    class="form-input"
+                                    placeholder="e.g., Alex Johnson"
+                                    autocomplete="off"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="employee-department" class="form-label">Department</label>
+                                <input
+                                    type="text"
+                                    id="employee-department"
+                                    name="department"
+                                    class="form-input"
+                                    placeholder="e.g., Engineering"
+                                    autocomplete="off"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="employee-score" class="form-label">Performance Score (0-100)</label>
+                                <input
+                                    type="number"
+                                    id="employee-score"
+                                    name="score"
+                                    class="form-input"
+                                    placeholder="0 - 100"
+                                    min="0"
+                                    max="100"
+                                    inputmode="numeric"
+                                    required
+                                />
+                            </div>
+
+                            <button type="submit" class="btn btn--primary">Add Employee</button>
+                        </form>
+                    </div>
+
+                    <!-- Employee Table -->
+                    <div class="dashboard__panel">
+                        <div class="dashboard__panel-header dashboard__panel-header--row">
+                            <h3 class="dashboard__panel-title">Employees</h3>
+                            <button type="button" class="btn btn--secondary btn--small" id="clear-employees" disabled>Clear All</button>
+                        </div>
+
+                        <div class="dashboard-table-wrapper" aria-live="polite">
+                            <table class="dashboard-table" aria-describedby="employee-table-caption">
+                                <caption id="employee-table-caption" class="sr-only">List of employees and their performance scores</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Department</th>
+                                        <th scope="col" class="text-right">Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="employee-table-body"></tbody>
+                            </table>
+
+                            <div class="dashboard-empty" id="employee-empty">No employees added yet. Use the form to get started.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="dashboard__summary" aria-live="polite">
+                    <div class="summary-card">
+                        <div class="summary-card__icon">👥</div>
+                        <div class="summary-card__label">Total Employees</div>
+                        <div class="summary-card__value" id="summary-total">0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card__icon">📊</div>
+                        <div class="summary-card__label">Average Score</div>
+                        <div class="summary-card__value" id="summary-average">—</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card__icon">🏆</div>
+                        <div class="summary-card__label">Top Performer</div>
+                        <div class="summary-card__value summary-card__value--name" id="summary-top">—</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-card__icon">⚠️</div>
+                        <div class="summary-card__label">Below Average</div>
+                        <div class="summary-card__value" id="summary-below">0</div>
+                        <div class="summary-card__hint">Highlighted in red in the table</div>
+                    </div>
                 </div>
             </div>
         </section>
