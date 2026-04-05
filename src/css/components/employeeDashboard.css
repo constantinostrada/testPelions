@@ -1,0 +1,291 @@
+/* ============================================================
+   Employee Dashboard Styles
+   ============================================================ */
+
+.employee-dashboard {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--color-background-alt);
+}
+
+/* ----------------------------------------------------------
+   Controls (filter + summary row)
+   ---------------------------------------------------------- */
+.employee-dashboard__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.employee-dashboard__controls {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.employee-dashboard__filter {
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------
+   Summary strip
+   ---------------------------------------------------------- */
+.employee-summary {
+  background-color: var(--color-background);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.employee-summary__item {
+  min-width: 0;
+}
+
+.employee-summary__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-xs);
+}
+
+.employee-summary__value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------
+   Table wrapper
+   ---------------------------------------------------------- */
+.employee-dashboard__table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--border-radius-lg);
+}
+
+/* ----------------------------------------------------------
+   Employee Table
+   ---------------------------------------------------------- */
+.employee-table {
+  width: 100%;
+  background-color: var(--color-background);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  border-collapse: collapse;
+  overflow: hidden;
+}
+
+.employee-table th,
+.employee-table td {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: var(--border-width) solid var(--color-border-light);
+  text-align: left;
+}
+
+.employee-table thead th {
+  background-color: var(--color-background-alt);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  user-select: none;
+}
+
+.employee-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.employee-table tbody tr:hover td {
+  background-color: var(--color-background-alt);
+}
+
+.employee-table__td {
+  vertical-align: middle;
+}
+
+.employee-table__empty {
+  text-align: center;
+  color: var(--color-text-light);
+  padding: var(--spacing-xl);
+}
+
+/* ----------------------------------------------------------
+   Sort buttons inside <th>
+   ---------------------------------------------------------- */
+.employee-table__sort-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+
+.employee-table__sort-btn:hover {
+  color: var(--color-primary);
+}
+
+.employee-table__sort-btn.sorted-asc,
+.employee-table__sort-btn.sorted-desc {
+  color: var(--color-primary);
+}
+
+.employee-table__sort-indicator {
+  width: 1.25rem;
+  text-align: right;
+  flex: 0 0 auto;
+  font-size: var(--font-size-xs);
+}
+
+.employee-table__sort-btn.sorted-asc .employee-table__sort-indicator::after {
+  content: '▲';
+  color: var(--color-primary);
+}
+
+.employee-table__sort-btn.sorted-desc .employee-table__sort-indicator::after {
+  content: '▼';
+  color: var(--color-primary);
+}
+
+/* ----------------------------------------------------------
+   Department badges
+   ---------------------------------------------------------- */
+.dept-badge {
+  display: inline-block;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--border-radius-xl);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  /* Fallback for unlisted departments */
+  background-color: var(--color-border-light);
+  color: var(--color-text-light);
+}
+
+.dept-badge--engineering {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.dept-badge--marketing {
+  background-color: #fce7f3;
+  color: #9d174d;
+}
+
+.dept-badge--hr {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.dept-badge--finance {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.dept-badge--sales {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+.dept-badge--support {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+/* ----------------------------------------------------------
+   Score cell (value + progress bar + status badge)
+   ---------------------------------------------------------- */
+.employee-table__score {
+  font-variant-numeric: tabular-nums;
+}
+
+.score-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.score-value {
+  font-weight: var(--font-weight-semibold);
+  min-width: 28px;
+  text-align: right;
+}
+
+.score-bar {
+  flex: 1;
+  height: 8px;
+  background-color: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+  min-width: 48px;
+}
+
+.score-bar__fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.score-bar__fill--high   { background-color: var(--color-success); }
+.score-bar__fill--medium { background-color: var(--color-warning); }
+.score-bar__fill--low    { background-color: var(--color-error); }
+
+/* ----------------------------------------------------------
+   Status badges
+   ---------------------------------------------------------- */
+.status-badge {
+  display: inline-block;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--border-radius-xl);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.status-badge--high   { background-color: #d1fae5; color: #065f46; }
+.status-badge--medium { background-color: #fef3c7; color: #92400e; }
+.status-badge--low    { background-color: #fee2e2; color: #991b1b; }
+
+/* ----------------------------------------------------------
+   Responsive
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  .employee-dashboard__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .employee-dashboard {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .employee-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .employee-table th,
+  .employee-table td {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .score-bar {
+    min-width: 32px;
+  }
+}

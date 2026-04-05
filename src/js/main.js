@@ -13,7 +13,7 @@ import { formHandler } from './utils/formHandler.js';
 document.addEventListener('DOMContentLoaded', () => {
   console.log('testPelions2 application starting...');
 
-  // Initialize the main application
+  // Initialize the main application (includes employee dashboard)
   const app = new App();
   app.init();
 

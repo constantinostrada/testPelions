@@ -20,6 +20,9 @@
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#dashboard" class="nav__link">Dashboard</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#contact" class="nav__link">Contact</a>
                     </li>
                 </ul>
@@ -65,6 +68,52 @@
                             Optimized builds with code splitting and hot reload development.
                         </p>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Dashboard Section -->
+        <section class="employee-dashboard" id="dashboard">
+            <div class="container">
+                <h2 class="section__title">Employee Dashboard</h2>
+
+                <div class="employee-dashboard__header">
+                    <div class="employee-dashboard__controls">
+                        <div class="form-group employee-dashboard__filter">
+                            <label for="department-filter" class="form-label">Filter by Department</label>
+                            <select id="department-filter" class="form-select" aria-label="Filter employees by department"></select>
+                        </div>
+
+                        <div class="employee-summary" id="employee-summary" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="employee-dashboard__table-wrapper">
+                    <table class="employee-table" id="employee-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">
+                                    <button type="button" class="employee-table__sort-btn" data-sort-key="name">
+                                        <span>Name</span>
+                                        <span class="employee-table__sort-indicator" aria-hidden="true"></span>
+                                    </button>
+                                </th>
+                                <th scope="col">
+                                    <button type="button" class="employee-table__sort-btn" data-sort-key="department">
+                                        <span>Department</span>
+                                        <span class="employee-table__sort-indicator" aria-hidden="true"></span>
+                                    </button>
+                                </th>
+                                <th scope="col">
+                                    <button type="button" class="employee-table__sort-btn" data-sort-key="score">
+                                        <span>Score</span>
+                                        <span class="employee-table__sort-indicator" aria-hidden="true"></span>
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="employee-table-body"></tbody>
+                    </table>
                 </div>
             </div>
         </section>
