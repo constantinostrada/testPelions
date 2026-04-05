@@ -6,6 +6,7 @@
 /* Import component styles */
 @import './components/header.css';
 @import './components/hero.css';
+@import './components/dashboard.css';
 @import './components/features.css';
 @import './components/contact.css';
 @import './components/footer.css';

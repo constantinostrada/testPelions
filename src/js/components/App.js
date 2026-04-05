@@ -2,6 +2,8 @@
  * Main Application Class
  * Handles the overall application state and component initialization
  */
+import { EmployeeDashboard } from './EmployeeDashboard.js';
+
 export class App {
   constructor() {
     this.components = new Map();
@@ -18,7 +20,7 @@ export class App {
     this.bindEvents();
     this.initializeComponents();
     this.setState({ isLoaded: true });
-    
+
     console.log('App initialized with state:', this.state);
   }
 
@@ -45,9 +47,14 @@ export class App {
   initializeComponents() {
     // Initialize navigation highlighting
     this.initNavigationHighlight();
-    
+
     // Initialize feature cards animation
     this.initFeatureCardsAnimation();
+
+    // Initialize employee performance dashboard
+    const employeeDashboard = new EmployeeDashboard();
+    employeeDashboard.init();
+    this.components.set('employeeDashboard', employeeDashboard);
   }
 
   /**
@@ -55,8 +62,18 @@ export class App {
    */
   handleCtaClick(event) {
     event.preventDefault();
-    
-    // Smooth scroll to features section
+
+    // Smooth scroll to dashboard section
+    const dashboardSection = document.getElementById('performance');
+    if (dashboardSection) {
+      dashboardSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+      return;
+    }
+
+    // Fallback
     const featuresSection = document.getElementById('about');
     if (featuresSection) {
       featuresSection.scrollIntoView({
@@ -64,16 +81,12 @@ export class App {
         block: 'start',
       });
     }
-
-    // Show success message
-    this.showNotification('Welcome! Explore our features below.', 'success');
   }
 
   /**
    * Handle window resize
    */
   handleResize() {
-    // Debounce resize events
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       console.log('Window resized to:', window.innerWidth, 'x', window.innerHeight);
@@ -84,7 +97,6 @@ export class App {
    * Handle scroll events
    */
   handleScroll() {
-    // Throttle scroll events
     if (!this.scrollTicking) {
       requestAnimationFrame(() => {
         this.updateNavigationHighlight();
@@ -116,10 +128,8 @@ export class App {
       const sectionId = section.getAttribute('id');
 
       if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-        // Remove active class from all nav links
         this.navLinks.forEach(link => link.classList.remove('active'));
-        
-        // Add active class to current nav link
+
         const activeLink = document.querySelector(`.nav__link[href="#${sectionId}"]`);
         if (activeLink) {
           activeLink.classList.add('active');
@@ -133,11 +143,11 @@ export class App {
    */
   initFeatureCardsAnimation() {
     const featureCards = document.querySelectorAll('.feature-card');
-    
-    // Add intersection observer for animations
+    if (!featureCards.length) return;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      entries => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.style.animationDelay = `${entry.target.dataset.index * 150}ms`;
             entry.target.classList.add('animate-fade-in');
@@ -160,12 +170,10 @@ export class App {
    * Show notification message
    */
   showNotification(message, type = 'info') {
-    // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification notification--${type}`;
     notification.textContent = message;
-    
-    // Add styles
+
     Object.assign(notification.style, {
       position: 'fixed',
       top: '20px',
@@ -180,15 +188,12 @@ export class App {
       backgroundColor: type === 'success' ? '#10b981' : '#3b82f6',
     });
 
-    // Add to DOM
     document.body.appendChild(notification);
 
-    // Animate in
     requestAnimationFrame(() => {
       notification.style.transform = 'translateX(0)';
     });
 
-    // Remove after delay
     setTimeout(() => {
       notification.style.transform = 'translateX(100%)';
       setTimeout(() => {
