@@ -2,6 +2,8 @@
  * Main Application Class
  * Handles the overall application state and component initialization
  */
+import { EmployeeDashboard } from './EmployeeDashboard.js';
+
 export class App {
   constructor() {
     this.components = new Map();
@@ -18,7 +20,7 @@ export class App {
     this.bindEvents();
     this.initializeComponents();
     this.setState({ isLoaded: true });
-    
+
     console.log('App initialized with state:', this.state);
   }
 
@@ -26,16 +28,12 @@ export class App {
    * Bind global event listeners
    */
   bindEvents() {
-    // Handle CTA button click
     const ctaButton = document.getElementById('cta-button');
     if (ctaButton) {
       ctaButton.addEventListener('click', this.handleCtaClick.bind(this));
     }
 
-    // Handle window resize
     window.addEventListener('resize', this.handleResize.bind(this));
-
-    // Handle scroll events
     window.addEventListener('scroll', this.handleScroll.bind(this));
   }
 
@@ -43,11 +41,17 @@ export class App {
    * Initialize application components
    */
   initializeComponents() {
-    // Initialize navigation highlighting
     this.initNavigationHighlight();
-    
-    // Initialize feature cards animation
     this.initFeatureCardsAnimation();
+    this.initEmployeeDashboard();
+  }
+
+  /**
+   * Initialize and mount the employee dashboard
+   */
+  initEmployeeDashboard() {
+    this.employeeDashboard = new EmployeeDashboard();
+    this.employeeDashboard.init();
   }
 
   /**
@@ -55,25 +59,17 @@ export class App {
    */
   handleCtaClick(event) {
     event.preventDefault();
-    
-    // Smooth scroll to features section
     const featuresSection = document.getElementById('about');
     if (featuresSection) {
-      featuresSection.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
+      featuresSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-
-    // Show success message
     this.showNotification('Welcome! Explore our features below.', 'success');
   }
 
   /**
-   * Handle window resize
+   * Handle window resize (debounced)
    */
   handleResize() {
-    // Debounce resize events
     clearTimeout(this.resizeTimeout);
     this.resizeTimeout = setTimeout(() => {
       console.log('Window resized to:', window.innerWidth, 'x', window.innerHeight);
@@ -81,10 +77,9 @@ export class App {
   }
 
   /**
-   * Handle scroll events
+   * Handle scroll events (throttled via rAF)
    */
   handleScroll() {
-    // Throttle scroll events
     if (!this.scrollTicking) {
       requestAnimationFrame(() => {
         this.updateNavigationHighlight();
@@ -110,31 +105,25 @@ export class App {
 
     const scrollPos = window.scrollY + 100;
 
-    this.sections.forEach(section => {
+    this.sections.forEach((section) => {
       const sectionTop = section.offsetTop;
       const sectionHeight = section.offsetHeight;
       const sectionId = section.getAttribute('id');
 
       if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-        // Remove active class from all nav links
-        this.navLinks.forEach(link => link.classList.remove('active'));
-        
-        // Add active class to current nav link
+        this.navLinks.forEach((link) => link.classList.remove('active'));
         const activeLink = document.querySelector(`.nav__link[href="#${sectionId}"]`);
-        if (activeLink) {
-          activeLink.classList.add('active');
-        }
+        if (activeLink) activeLink.classList.add('active');
       }
     });
   }
 
   /**
-   * Initialize feature cards animation
+   * Initialize feature cards intersection-observer animation
    */
   initFeatureCardsAnimation() {
     const featureCards = document.querySelectorAll('.feature-card');
-    
-    // Add intersection observer for animations
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -144,10 +133,7 @@ export class App {
           }
         });
       },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
-      }
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
     );
 
     featureCards.forEach((card, index) => {
@@ -157,15 +143,13 @@ export class App {
   }
 
   /**
-   * Show notification message
+   * Show a transient notification toast
    */
   showNotification(message, type = 'info') {
-    // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification notification--${type}`;
     notification.textContent = message;
-    
-    // Add styles
+
     Object.assign(notification.style, {
       position: 'fixed',
       top: '20px',
@@ -180,35 +164,24 @@ export class App {
       backgroundColor: type === 'success' ? '#10b981' : '#3b82f6',
     });
 
-    // Add to DOM
     document.body.appendChild(notification);
 
-    // Animate in
     requestAnimationFrame(() => {
       notification.style.transform = 'translateX(0)';
     });
 
-    // Remove after delay
     setTimeout(() => {
       notification.style.transform = 'translateX(100%)';
       setTimeout(() => {
-        if (notification.parentNode) {
-          notification.parentNode.removeChild(notification);
-        }
+        if (notification.parentNode) notification.parentNode.removeChild(notification);
       }, 300);
     }, 3000);
   }
 
-  /**
-   * Set application state
-   */
   setState(newState) {
     this.state = { ...this.state, ...newState };
   }
 
-  /**
-   * Get application state
-   */
   getState() {
     return { ...this.state };
   }
