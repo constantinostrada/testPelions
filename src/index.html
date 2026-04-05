@@ -17,6 +17,9 @@
                         <a href="#home" class="nav__link">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#employees" class="nav__link">Employees</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -37,6 +40,48 @@
                     </p>
                     <button class="btn btn--primary" id="cta-button">Get Started</button>
                 </div>
+            </div>
+        </section>
+
+        <section class="employees" id="employees">
+            <div class="container">
+                <div class="employees__header">
+                    <h2 class="section__title employees__title">Employee Dashboard</h2>
+
+                    <!-- Summary bar (auto-updates with filters/search) -->
+                    <div class="employees__summary" aria-live="polite">
+                        <div class="stat-card" role="group" aria-label="Total employees">
+                            <div class="stat-card__label">Employees</div>
+                            <div class="stat-card__value" id="employee-total">0</div>
+                        </div>
+                        <div class="stat-card" role="group" aria-label="Average performance score">
+                            <div class="stat-card__label">Avg score</div>
+                            <div class="stat-card__value" id="employee-avg-score">—</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="employees__controls">
+                    <div class="form-group mb-0">
+                        <label for="employee-search" class="form-label">Search</label>
+                        <input
+                            type="search"
+                            id="employee-search"
+                            class="form-input"
+                            placeholder="Search by name, role, or department"
+                            autocomplete="off"
+                        />
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="employee-department" class="form-label">Department</label>
+                        <select id="employee-department" class="form-select">
+                            <option value="all">All departments</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="employees__list" id="employee-list" aria-label="Employee list"></div>
             </div>
         </section>
 
