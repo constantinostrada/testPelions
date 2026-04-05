@@ -3,6 +3,7 @@ import '../css/main.css';
 
 // Import modules
 import { App } from './components/App.js';
+import { EmployeeManager } from './components/EmployeeManager.js';
 import { smoothScroll } from './utils/smoothScroll.js';
 import { formHandler } from './utils/formHandler.js';
 
@@ -22,6 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize form handling
   formHandler.init();
+
+  // Initialize employee performance manager
+  const employeeManager = new EmployeeManager();
+  employeeManager.init();
 
   console.log('testPelions2 application initialized successfully!');
 });

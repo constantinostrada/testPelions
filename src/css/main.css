@@ -11,6 +11,7 @@
 @import './components/footer.css';
 @import './components/buttons.css';
 @import './components/forms.css';
+@import './components/employees.css';
 
 /* Import utilities */
 @import './utils/utilities.css';
@@ -42,5 +43,6 @@ body {
   font-weight: var(--font-weight-bold);
   text-align: center;
   margin-bottom: var(--spacing-xl);
+  color: var(--color-primary);
   color: var(--color-primary);
 }
