@@ -1,0 +1,128 @@
+/* Employee Dashboard Styles */
+
+.employees {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--color-background);
+}
+
+.employees__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.employees__search {
+  max-width: 520px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Search input wrapper */
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input-wrapper .form-input {
+  padding-right: 44px;
+}
+
+/* Clear button */
+.search-clear-btn {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-sm);
+  transform: translateY(-50%);
+
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-text-light);
+  background-color: var(--color-background-alt);
+  border: var(--border-width) solid var(--color-border);
+
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.search-clear-btn:hover {
+  background-color: var(--color-border-light);
+  color: var(--color-text);
+}
+
+.search-clear-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Employee list grid */
+.employee-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--spacing-lg);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Employee card */
+.employee-card {
+  background-color: var(--color-background-alt);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.employee-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.employee-card__name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.employee-card__meta {
+  color: var(--color-text-light);
+  font-size: var(--font-size-sm);
+}
+
+/* Empty state */
+.employee-empty-state {
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--border-radius-lg);
+  background-color: var(--color-background-alt);
+  color: var(--color-text-light);
+  text-align: center;
+  font-size: var(--font-size-lg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .employees {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .employee-list {
+    grid-template-columns: 1fr;
+  }
+
+  .employees__search {
+    max-width: 100%;
+  }
+}
