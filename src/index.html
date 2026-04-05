@@ -17,6 +17,9 @@
                         <a href="#home" class="nav__link">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#dashboard" class="nav__link">Dashboard</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -36,6 +39,17 @@
                         A production-ready HTML, CSS, and JavaScript application with modern development tooling.
                     </p>
                     <button class="btn btn--primary" id="cta-button">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employee Dashboard Section -->
+        <section class="dashboard" id="dashboard">
+            <div class="container">
+                <h2 class="section__title">Employee Dashboard</h2>
+                <p class="dashboard__subtitle">Manage performance reviews for your team members.</p>
+                <div class="employee-grid" id="employee-grid">
+                    <!-- Employee cards are injected by JavaScript -->
                 </div>
             </div>
         </section>
@@ -96,6 +110,93 @@
             <p class="footer__text">&copy; 2024 testPelions2. All rights reserved.</p>
         </div>
     </footer>
+
+    <!-- Performance Review Modal -->
+    <div class="modal-overlay" id="review-modal-overlay" aria-hidden="true">
+        <div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal__header">
+                <h2 class="modal__title" id="modal-title">Write Performance Review</h2>
+                <button class="modal__close" id="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+
+            <!-- Review Form -->
+            <div class="modal__body" id="modal-form-body">
+                <p class="modal__employee-name" id="modal-employee-name"></p>
+
+                <form class="review-form" id="review-form" novalidate>
+                    <input type="hidden" id="review-employee-id" name="employeeId">
+
+                    <!-- Star Rating -->
+                    <div class="form-group">
+                        <label class="form-label">Overall Rating <span class="required">*</span></label>
+                        <div class="star-rating" id="star-rating" role="group" aria-label="Rating">
+                            <button type="button" class="star" data-value="1" aria-label="1 star">&#9733;</button>
+                            <button type="button" class="star" data-value="2" aria-label="2 stars">&#9733;</button>
+                            <button type="button" class="star" data-value="3" aria-label="3 stars">&#9733;</button>
+                            <button type="button" class="star" data-value="4" aria-label="4 stars">&#9733;</button>
+                            <button type="button" class="star" data-value="5" aria-label="5 stars">&#9733;</button>
+                        </div>
+                        <input type="hidden" id="rating-value" name="rating" value="">
+                        <div class="form-error hidden" id="rating-error">Please select a rating.</div>
+                    </div>
+
+                    <!-- Qualitative Feedback -->
+                    <div class="form-group">
+                        <label for="review-feedback" class="form-label">Qualitative Feedback <span class="required">*</span></label>
+                        <textarea
+                            id="review-feedback"
+                            name="feedback"
+                            class="form-textarea"
+                            rows="5"
+                            placeholder="Describe the employee's performance, strengths, and areas for improvement..."
+                            maxlength="2000"
+                        ></textarea>
+                        <div class="form-error hidden" id="feedback-error">Feedback is required (minimum 20 characters).</div>
+                    </div>
+
+                    <!-- Goals for Next Period -->
+                    <div class="form-group">
+                        <label for="review-goals" class="form-label">Goals for Next Period <span class="required">*</span></label>
+                        <textarea
+                            id="review-goals"
+                            name="goals"
+                            class="form-textarea"
+                            rows="4"
+                            placeholder="List the goals and objectives for the upcoming review period..."
+                            maxlength="1500"
+                        ></textarea>
+                        <div class="form-error hidden" id="goals-error">Goals are required (minimum 10 characters).</div>
+                    </div>
+
+                    <div class="modal__actions">
+                        <button type="button" class="btn btn--secondary" id="cancel-review">Cancel</button>
+                        <button type="submit" class="btn btn--primary" id="submit-review">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Confirmation State -->
+            <div class="modal__body modal__confirm hidden" id="modal-confirm-body">
+                <div class="confirm-icon">&#10003;</div>
+                <h3 class="confirm-title">Review Submitted!</h3>
+                <p class="confirm-message">The performance review has been saved successfully and is now pending manager approval.</p>
+                <button class="btn btn--primary" id="confirm-close">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Performance History Modal -->
+    <div class="modal-overlay" id="history-modal-overlay" aria-hidden="true">
+        <div class="modal modal--wide" id="history-modal" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+            <div class="modal__header">
+                <h2 class="modal__title" id="history-modal-title">Performance History</h2>
+                <button class="modal__close" id="history-modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal__body" id="history-modal-body">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
 </body>
