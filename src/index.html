@@ -17,6 +17,9 @@
                         <a href="#home" class="nav__link">Home</a>
                     </li>
                     <li class="nav__item">
+                        <a href="#employees" class="nav__link">Employees</a>
+                    </li>
+                    <li class="nav__item">
                         <a href="#about" class="nav__link">About</a>
                     </li>
                     <li class="nav__item">
@@ -37,6 +40,40 @@
                     </p>
                     <button class="btn btn--primary" id="cta-button">Get Started</button>
                 </div>
+            </div>
+        </section>
+
+        <section class="employees" id="employees">
+            <div class="container">
+                <div class="employees__header">
+                    <h2 class="section__title">Employee Dashboard</h2>
+
+                    <div class="employees__search">
+                        <label for="employee-search" class="form-label">Search employees</label>
+                        <div class="search-input-wrapper">
+                            <input
+                                type="search"
+                                id="employee-search"
+                                class="form-input"
+                                placeholder="Search by name..."
+                                aria-label="Search employees by name"
+                                autocomplete="off"
+                            >
+                            <button
+                                type="button"
+                                class="search-clear-btn hidden"
+                                id="employee-search-clear"
+                                aria-label="Clear search"
+                            >
+                                &times;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="employee-list" id="employee-list" aria-live="polite"></ul>
+
+                <div class="employee-empty-state hidden" id="employee-empty-state">No results found</div>
             </div>
         </section>
 
