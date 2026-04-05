@@ -1,0 +1,46 @@
+/* Import base styles */
+@import './base/reset.css';
+@import './base/typography.css';
+@import './base/variables.css';
+
+/* Import component styles */
+@import './components/header.css';
+@import './components/hero.css';
+@import './components/features.css';
+@import './components/contact.css';
+@import './components/footer.css';
+@import './components/buttons.css';
+@import './components/forms.css';
+
+/* Import utilities */
+@import './utils/utilities.css';
+
+/* Main application styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-primary);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+.main {
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+.section__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-primary);
+}

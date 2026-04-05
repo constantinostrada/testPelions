@@ -1,0 +1,25 @@
+.contact {
+  padding: var(--spacing-3xl) 0;
+  background-color: var(--color-background);
+}
+
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--color-background);
+  padding: var(--spacing-2xl);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .contact {
+    padding: var(--spacing-2xl) 0;
+  }
+  
+  .contact-form {
+    padding: var(--spacing-xl);
+    margin: 0 var(--spacing-md);
+  }
+}

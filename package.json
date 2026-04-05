@@ -1,0 +1,53 @@
+{
+  "name": "testpelions2",
+  "version": "1.0.0",
+  "description": "A production-ready HTML, CSS, JavaScript application",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "npx live-server src --port=3000",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "npx postcss src/css/main.css -o dist/css/main.css",
+    "build:js": "npx webpack --mode=production",
+    "dev": "npx webpack serve --mode=development",
+    "lint": "npx eslint src/js/**/*.js",
+    "lint:fix": "npx eslint src/js/**/*.js --fix",
+    "format": "npx prettier --write \"src/**/*.{html,css,js}\"",
+    "format:check": "npx prettier --check \"src/**/*.{html,css,js}\"",
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "frontend",
+    "web"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "babel-loader": "^9.1.3",
+    "css-loader": "^6.8.1",
+    "eslint": "^8.51.0",
+    "eslint-config-prettier": "^9.0.0",
+    "html-webpack-plugin": "^5.5.3",
+    "live-server": "^1.2.2",
+    "mini-css-extract-plugin": "^2.7.6",
+    "postcss": "^8.4.31",
+    "postcss-cli": "^10.1.0",
+    "postcss-preset-env": "^9.2.0",
+    "prettier": "^3.0.3",
+    "rimraf": "^5.0.5",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
